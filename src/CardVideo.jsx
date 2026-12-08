@@ -30,13 +30,13 @@ const CardVideo = (props) => {
         src={previewImageUrl}
         alt={title}
         loading="lazy"
-        className="w-full h-full object-cover select-none cursor-pointer"
+        className="cover-img w-full h-full object-cover select-none cursor-pointer"
       />
     </div>
   );
 
   return (
-    <div className="card w-full max-w-[720px] group mb-4 ml-2">
+    <div className="card w-full max-w-[720px] group mb-4 px-2">
       <div className="text-area text-left flex gap-1 mb-1">
         <div className="title text-xxs font-medium text-text-gray">{title}</div>
       </div>

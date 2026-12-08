@@ -58,8 +58,8 @@ const DetailComponent = ({ work }) => {
   }, [work?.title]);
 
   return (
-    <div className="md:max-w-md px-2">
-      <div className="cover max-w-lg my-2">
+    <div className="w-full min-w-0 md:max-w-md px-0.5 md:px-2">
+      <div className="cover max-w-lg my-1 md:my-2">
         {imageUrl && imageUrl !== "/assets/image.jpg" ? (
           <img
             src={imageUrl}
@@ -70,16 +70,16 @@ const DetailComponent = ({ work }) => {
           <div></div>
         )}
       </div>
-      <div className="text-area ">
-        <div className="title text-xxs font-bold">{work.title}</div>
+      <div className="text-area min-w-0">
+        <div className="title text-[11px] md:text-xxs font-bold">{work.title}</div>
         {work.date && (
-          <div className="date text-xxs mb-2 text-year-yellow">
+          <div className="date text-[10px] md:text-xxs mb-1.5 md:mb-2 text-year-yellow">
             {work.date.slice(0, 4)}
           </div>
         )}
         {descriptionHtml && (
           <div
-            className="description leading-relaxed text-xxs max-w-[200px]"
+            className="description leading-relaxed text-[11px] md:text-xxs w-full max-w-full md:max-w-[280px]"
             dangerouslySetInnerHTML={{ __html: descriptionHtml }}
           />
         )}

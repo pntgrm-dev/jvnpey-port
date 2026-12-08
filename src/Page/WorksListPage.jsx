@@ -41,15 +41,15 @@ const WorksListPage = () => {
 
   return (
     <PageComponent title="Works">
-      <div className='flex flex-row h-[calc(100dvh-4rem)] min-h-[450px] w-full max-w-full gap-1 overflow-x-hidden'>
-        <div className="works-list hide-scrollbar flex-1 basis-0 min-w-0 py-2 overflow-y-auto h-full overflow-x-hidden ">
+      <div className='works-split flex flex-row h-[calc(100dvh-3rem)] md:h-[calc(100dvh-4rem)] min-h-[380px] md:min-h-[450px] w-full max-w-full gap-1 overflow-x-hidden'>
+        <div className="works-list hide-scrollbar flex-[2] basis-0 min-w-0 py-1 md:py-2 overflow-y-auto h-full overflow-x-hidden pr-0.5 md:pr-2">
           {isLoading && <div className="p-4 text-center">Loading works...</div>}
           {error && <div className="p-4 text-center">Error: {error}</div>}
           {!isLoading && !error && (
             filteredWorks.length > 0 ? (
               sortedYears.map((year) => (
                 <div key={year} className="year-section w-full min-w-0">
-                  <div className="year-header text-xxs text-gray-500 my-0.5 w-full min-w-0">
+                  <div className="year-header text-[10px] md:text-xxs text-gray-500 my-0.5 w-full min-w-0">
                     {year}
                   </div>
                   <div className="year-works w-full min-w-0">
@@ -69,7 +69,7 @@ const WorksListPage = () => {
           )}
         </div>
 
-        <div className="worksDetail content-frame hide-scrollbar flex-[2] basis-0 min-w-0 py-2 px-2 overflow-y-auto h-full overflow-x-hidden" ref={detailRef}>
+        <div className="worksDetail content-frame hide-scrollbar flex-[3] basis-0 min-w-0 py-1 md:py-2 px-1 md:px-2 overflow-y-auto h-full overflow-x-hidden" ref={detailRef}>
           {selectedWork ? (
             <DetailComponent work={selectedWork} />
           ) : (

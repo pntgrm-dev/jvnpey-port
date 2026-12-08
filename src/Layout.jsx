@@ -47,19 +47,19 @@ const Layout = () => {
   // Removed verbose debug logs to avoid console activity during media playback
 
   return (
-    <div className="flex overflow-x-hidden">
-      <div className="w-[35px] md:w-[50px] shrink-0 sticky top-4 h-fit ml-2 md:ml-4">
+    <div className="flex flex-row min-h-dvh overflow-x-clip">
+      <div className="w-[44px] md:w-[50px] shrink-0 sticky top-2 md:top-4 z-30 h-fit ml-1 md:ml-4">
         <Nav />
         <Link to="/">
           <img
-            className="w-[30px] md:w-[50px] mt-[2px] md:mt-2"
+            className="w-[32px] md:w-[50px] mt-1 md:mt-2 block"
             src={faces[currentFaceIndex]}
             alt=""
           />
         </Link>
       </div>
 
-      <div className="flex-1 ml-2 md:ml-6">
+      <div className="flex-1 min-w-0 ml-1 md:ml-6">
         <Body />
       </div>
     </div>

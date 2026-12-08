@@ -31,7 +31,7 @@ const PublishPage = () => {
 
   return (
     <PageComponent title="publish">
-      <div className="works-list">
+      <div className="w-full min-w-0 px-2">
         {isLoading && <div className="p-4 text-center">Loading works...</div>}
         {error && <div className="p-4 text-center">Error: {error}</div>}
         {!isLoading && !error && (
@@ -40,7 +40,7 @@ const PublishPage = () => {
               <div key={year} className="year-section">
                 {/* Publishは年は非表示 */}
                 <div className="year-works">
-                  <div className="grid grid-cols-3 gap-2 md:gap-4 mb-4">
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 md:gap-4 mb-4">
                     {groupedByYear[year].map((work) => (
                       <CardMusic key={work.id} {...work} />
                     ))}

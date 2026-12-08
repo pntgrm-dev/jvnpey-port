@@ -9,14 +9,14 @@ const CardMusic = (props) => {
   const linkUrl = musiclink || musicLink || null;
 
   return (
-    <div className="w-full flex flex-col items-start">
+    <div className="w-full min-w-0 flex flex-col items-start">
       {/* ジャケット画像 */}
-      <div className="w-[120px] h-[120px] bg-black flex items-center justify-center overflow-hidden">
+      <div className="w-full max-w-[120px] aspect-square bg-black flex items-center justify-center overflow-hidden">
         {imageUrl ? (
           <img
             src={imageUrl}
             alt={mainTitle}
-            className="w-full h-full object-cover select-none"
+            className="cover-img w-full h-full object-cover select-none"
           />
         ) : (
           <div className="text-xs text-text-gray">No Image</div>
@@ -25,13 +25,13 @@ const CardMusic = (props) => {
 
       {/* タイトル */}
       {linkUrl ? (
-        <a href={linkUrl} target="_blank" rel="noopener noreferrer" className="inline-block">
-          <h2 className="mt-2 text-sm md:text-base font-semibold text-left hover-band">
+        <a href={linkUrl} target="_blank" rel="noopener noreferrer" className="block max-w-full">
+          <h2 className="mt-2 text-sm md:text-base font-semibold text-left hover-band break-words [overflow-wrap:anywhere]">
             {mainTitle}
           </h2>
         </a>
       ) : (
-        <h2 className="mt-2 text-sm md:text-base font-semibold text-left">
+        <h2 className="mt-2 text-sm md:text-base font-semibold text-left break-words [overflow-wrap:anywhere]">
           {mainTitle}
         </h2>
       )}

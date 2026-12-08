@@ -31,7 +31,7 @@ const MusicPage = () => {
 
   return (
     <PageComponent title="music">
-      <div className="works-list">
+      <div className="w-full min-w-0 px-2">
         {isLoading && <div className="p-4 text-center">Loading works...</div>}
         {error && <div className="p-4 text-center">Error: {error}</div>}
         {!isLoading && !error && (
@@ -72,10 +72,10 @@ const MusicPage = () => {
                 <div key={year} className="year-section">
                   {/* Musicは年は非表示 */}
                   <div className="year-works">
-                    <div className={otherItems.length > 0 ? "grid grid-cols-2 gap-4 md:grid-cols-12 md:gap-6" : "grid grid-cols-1 gap-4 md:grid-cols-12 md:gap-6"}>
+                    <div className="grid grid-cols-1 gap-4 md:grid-cols-12 md:gap-6">
                       {/* メインカラム */}
-                      <div className={otherItems.length > 0 ? "col-span-1 md:col-span-8" : "col-span-1 md:col-span-12"}>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 md:gap-4 mb-4">
+                      <div className={otherItems.length > 0 ? "col-span-1 md:col-span-8 min-w-0" : "col-span-1 md:col-span-12 min-w-0"}>
+                        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 md:gap-4 mb-4">
                           {mainItems.map((work) => (
                             <CardMusic key={work.id} {...work} />
                           ))}
@@ -84,8 +84,8 @@ const MusicPage = () => {
 
                       {/* Other カラム */}
                       {otherItems.length > 0 && (
-                        <div className="col-span-1 md:col-span-4 mt-0">
-                          <div className="flex flex-col md:flex-row md:flex-wrap gap-2 md:gap-4">
+                        <div className="col-span-1 md:col-span-4 mt-0 min-w-0">
+                          <div className="grid grid-cols-2 md:flex md:flex-row md:flex-wrap gap-3 md:gap-4">
                             {otherItems.map((work) => (
                               <CardMusic key={work.id} {...work} />
                             ))}

@@ -6,7 +6,7 @@ const ContactPage = () => {
   const { profile, fetchProfile } = useProfileStore();
   return (
     <PageComponent title="Contact">
-      <div className="p-4" dangerouslySetInnerHTML={{ __html: profile?.Contact }}>
+      <div className="w-full min-w-0 px-2 py-2 md:p-4 description break-words [overflow-wrap:anywhere]" dangerouslySetInnerHTML={{ __html: profile?.Contact }}>
       </div>
     </PageComponent>
   )

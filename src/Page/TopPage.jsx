@@ -13,10 +13,10 @@ const TopPage = () => {
 
   return (
     <PageComponent title="Home">
-      <div className="space-y-1 px-2 max-w-lg min-w-0 ">
+      <div className="w-full space-y-1 px-2 max-w-lg min-w-0 break-words [overflow-wrap:anywhere]">
         {profile?.Home && (
           <div
-            className="prose prose-sm  text-text-gray"
+            className="description prose prose-sm text-text-gray"
             dangerouslySetInnerHTML={{ __html: profile.Home }}
           />
         )}
